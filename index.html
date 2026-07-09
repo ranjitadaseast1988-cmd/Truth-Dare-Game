@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0b0b14">
+<title>Truth &amp; Dare Ultimate — सच या हिम्मत</title>
+<meta name="description" content="3000+ Hindi Truth &amp; Dare cards. Premium glassmorphism party game — Funny, Serious &amp; Dark modes.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,600&family=Hind:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-lobby" data-anim="on" data-sound="on" data-music="off" data-mode="dark">
+
+  <!-- Animated full-bleed background layer, redrawn per category -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <div id="bg-fog" class="bg-fog" aria-hidden="true"></div>
+  <div id="bg-vignette" class="bg-vignette" aria-hidden="true"></div>
+
+  <!-- ============ TOP BAR ============ -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">🎴</span>
+      <div class="brand-text">
+        <span class="brand-title">Truth <em>&amp;</em> Dare</span>
+        <span class="brand-sub">ULTIMATE</span>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <button class="icon-btn" id="btn-history" title="History" aria-label="History">
+        <svg viewBox="0 0 24 24"><path d="M13 3a9 9 0 1 0 8.94 10H19.9A7 7 0 1 1 13 5v4l5-4-5-4v2z"/></svg>
+      </button>
+      <button class="icon-btn" id="btn-favorites" title="Favorites" aria-label="Favorites">
+        <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.1C.4 8.4 2 5 5.4 5c2 0 3.4 1 4.6 2.6C11.2 6 12.6 5 14.6 5 18 5 19.6 8.4 22 11.9 19.5 16.4 12 21 12 21z"/></svg>
+      </button>
+      <button class="icon-btn" id="btn-settings" title="Settings" aria-label="Settings">
+        <svg viewBox="0 0 24 24"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zm7.4-3.5c0 .6-.05 1.15-.15 1.7l1.9 1.5-1.9 3.3-2.25-.9c-.9.7-1.9 1.2-3 1.5L13.6 22h-3.2l-.4-2.4c-1.1-.3-2.1-.8-3-1.5l-2.25.9-1.9-3.3 1.9-1.5c-.1-.55-.15-1.1-.15-1.7s.05-1.15.15-1.7L2.85 8.9l1.9-3.3 2.25.9c.9-.7 1.9-1.2 3-1.5L10.4 2h3.2l.4 2.4c1.1.3 2.1.8 3 1.5l2.25-.9 1.9 3.3-1.9 1.5c.1.55.15 1.1.15 1.7z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ============ MAIN STAGE ============ -->
+  <main class="stage">
+
+    <div class="category-badge" id="category-badge" hidden>
+      <span class="badge-emoji" id="badge-emoji">😂</span>
+      <span class="badge-label" id="badge-label">फनी सच</span>
+    </div>
+
+    <!-- Idle state before first pick -->
+    <div class="idle-hero" id="idle-hero">
+      <div class="idle-cards" aria-hidden="true">
+        <span class="idle-card idle-card-1">😂</span>
+        <span class="idle-card idle-card-2">🔥</span>
+        <span class="idle-card idle-card-3">🖤</span>
+      </div>
+      <h1 class="idle-title">सच बोलोगे या हिम्मत दिखाओगे?</h1>
+      <p class="idle-sub">नीचे बटन दबाओ और अपना कार्ड चुनो</p>
+    </div>
+
+    <!-- Card scene (hidden until first pick) -->
+    <div class="card-scene" id="card-scene" hidden>
+      <div class="card-glow" id="card-glow" aria-hidden="true"></div>
+      <div class="loading-text" id="loading-text">सोच रहे हैं...</div>
+
+      <div class="tnd-card" id="tnd-card">
+        <div class="tnd-card-inner" id="tnd-card-inner">
+          <div class="tnd-card-face tnd-card-front">
+            <span class="card-icon" id="card-icon-back">🎴</span>
+            <span class="card-hint">टैप करके देखो</span>
+          </div>
+          <div class="tnd-card-face tnd-card-back">
+            <div class="card-top-row">
+              <span class="card-chip" id="card-chip">😂 फनी सच</span>
+              <button class="fav-toggle" id="btn-fav-toggle" aria-label="Favorite" title="Favorite">
+                <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.1C.4 8.4 2 5 5.4 5c2 0 3.4 1 4.6 2.6C11.2 6 12.6 5 14.6 5 18 5 19.6 8.4 22 11.9 19.5 16.4 12 21 12 21z"/></svg>
+              </button>
+            </div>
+            <p class="card-text" id="card-text">यहाँ सवाल आएगा...</p>
+            <span class="card-index" id="card-index">#1</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Action row under the card -->
+    <div class="action-row" id="action-row" hidden>
+      <button class="pill-btn" id="btn-copy" title="Copy">
+        <svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+        <span>Copy</span>
+      </button>
+      <button class="pill-btn" id="btn-share" title="Share">
+        <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 1 0-3-3c0 .24.04.47.09.7L7.04 9.81A3 3 0 1 0 5 15.19l7.13 4.16c-.05.21-.08.43-.08.65a2.92 2.92 0 1 0 5.95 0 2.92 2.92 0 0 0-2.92-2.92z"/></svg>
+        <span>Share</span>
+      </button>
+      <button class="pill-btn" id="btn-history-inline" title="History">
+        <svg viewBox="0 0 24 24"><path d="M13 3a9 9 0 1 0 8.94 10H19.9A7 7 0 1 1 13 5v4l5-4-5-4v2z"/></svg>
+        <span>History</span>
+      </button>
+    </div>
+
+    <!-- Main Truth / Dare CTA buttons -->
+    <div class="main-cta">
+      <button class="cta-btn cta-truth" id="btn-truth">
+        <span class="cta-emoji">😂</span>
+        <span class="cta-label">Truth</span>
+        <span class="cta-sub">सच</span>
+      </button>
+      <button class="cta-btn cta-dare" id="btn-dare">
+        <span class="cta-emoji">🔥</span>
+        <span class="cta-label">Dare</span>
+        <span class="cta-sub">हिम्मत</span>
+      </button>
+    </div>
+
+    <button class="next-btn" id="btn-next" hidden>अगला कार्ड ➜</button>
+  </main>
+
+  <!-- ============ HISTORY DRAWER ============ -->
+  <div class="drawer-overlay" id="overlay"></div>
+
+  <aside class="drawer" id="drawer-history">
+    <div class="drawer-head">
+      <h2>History</h2>
+      <button class="icon-btn drawer-close" data-close>&times;</button>
+    </div>
+    <div class="drawer-body" id="history-list"></div>
+    <div class="drawer-foot">
+      <button class="ghost-btn" id="btn-reset-history">Reset History</button>
+    </div>
+  </aside>
+
+  <!-- ============ FAVORITES DRAWER ============ -->
+  <aside class="drawer" id="drawer-favorites">
+    <div class="drawer-head">
+      <h2>Favorites</h2>
+      <button class="icon-btn drawer-close" data-close>&times;</button>
+    </div>
+    <div class="drawer-body" id="favorites-list"></div>
+  </aside>
+
+  <!-- ============ SETTINGS DRAWER ============ -->
+  <aside class="drawer" id="drawer-settings">
+    <div class="drawer-head">
+      <h2>Settings</h2>
+      <button class="icon-btn drawer-close" data-close>&times;</button>
+    </div>
+    <div class="drawer-body">
+      <div class="setting-row">
+        <span>🎵 Background Music</span>
+        <label class="switch"><input type="checkbox" id="toggle-music"><span class="slider"></span></label>
+      </div>
+      <div class="setting-row">
+        <span>🔊 Sound Effects</span>
+        <label class="switch"><input type="checkbox" id="toggle-sound" checked><span class="slider"></span></label>
+      </div>
+      <div class="setting-row">
+        <span>✨ Animations</span>
+        <label class="switch"><input type="checkbox" id="toggle-anim" checked><span class="slider"></span></label>
+      </div>
+      <div class="setting-row">
+        <span>🌗 Light Mode</span>
+        <label class="switch"><input type="checkbox" id="toggle-lightmode"><span class="slider"></span></label>
+      </div>
+      <div class="setting-row-note">तुम्हारी सभी सेटिंग्स इसी डिवाइस पर सेव होती हैं।</div>
+    </div>
+  </aside>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="questions.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
